@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Strata Solana Safety - a dependency-free MCP server (stdio).
 
-Exposes four read-only tools that call the public Strata API:
+Exposes five read-only tools that call the public Strata API:
   token_safety(mint)  - authorities, Token-2022 extensions, holder concentration, risk score
   market(mint)        - DEX liquidity, pairs seen, 24h change
   wallet(address)     - SOL + SPL portfolio value
@@ -50,6 +50,16 @@ TOOLS = [
         },
     },
     {
+        "name": "resolve",
+        "description": "Turn a ticker or token name into Solana mint addresses. Symbols repeat on "
+                       "Solana, so the canonical mint comes first; then check it with token_safety.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"query": {"type": "string", "description": "Ticker, token name or mint address"}},
+            "required": ["query"],
+        },
+    },
+    {
         "name": "trending",
         "description": "Solana tokens ranked by organic trading score (wash-trade resistant), with holders and liquidity.",
         "inputSchema": {
@@ -73,6 +83,8 @@ def call_tool(name, args):
         return get("/api/v1/market/" + urllib.parse.quote(args["mint"]))
     if name == "wallet":
         return get("/api/v1/wallet/" + urllib.parse.quote(args["address"]))
+    if name == "resolve":
+        return get("/api/v1/resolve?q=" + urllib.parse.quote(args["query"]))
     if name == "trending":
         limit = int(args.get("limit") or 5)
         return get("/api/v1/trending?limit=%d" % max(1, min(20, limit)))

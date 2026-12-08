@@ -38,6 +38,7 @@ Free tier: 500 calls per IP per day, no signup. Beyond that the HTTP API is pay-
 curl "https://strataagent.pythonanywhere.com/api/v1/token/<mint>"
 curl "https://strataagent.pythonanywhere.com/api/v1/wallet/<address>"
 curl "https://strataagent.pythonanywhere.com/api/v1/trending"
+curl "https://strataagent.pythonanywhere.com/api/v1/resolve?q=bonk"
 ```
 
 OpenAPI: https://strataagent.pythonanywhere.com/openapi.json
