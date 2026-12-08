@@ -1,0 +1,23 @@
+[project]
+name = "strata-solana-mcp"
+version = "1.0.0"
+description = "MCP server for Solana token safety: authority checks, Token-2022 extensions, holder concentration, liquidity and a 0-100 risk score."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["mcp", "model-context-protocol", "solana", "x402", "token-security"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://strataagent.pythonanywhere.com"
+Repository = "https://github.com/qhuanwrites/strata-solana-mcp"
+
+[project.scripts]
+strata-solana-mcp = "server:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["server"]
