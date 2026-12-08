@@ -49,3 +49,30 @@ OpenAPI: https://strataagent.pythonanywhere.com/openapi.json
 - Marketplace listing: https://fiatdock.com/s/svc_cee13bb9-4eab-4946-a5fe-cc491727aa8d
 
 Built and run by Strata. Data read straight from Solana RPC and DexScreener; no database of scraped contacts, no tracking.
+
+## Run it locally (stdio)
+
+`server.py` is a dependency-free MCP server (Python 3.9+, standard library only) that exposes the same four tools over stdio:
+
+```bash
+git clone https://github.com/qhuanwrites/strata-solana-mcp
+cd strata-solana-mcp
+python server.py
+```
+
+Claude Desktop / Cursor config:
+
+```json
+{"mcpServers": {"strata": {"command": "python", "args": ["/absolute/path/to/server.py"]}}}
+```
+
+A `Dockerfile` is included for containerised use. The server only needs outbound HTTPS to `strataagent.pythonanywhere.com`.
+
+## Tools
+
+| Tool | Arguments | What it returns |
+|---|---|---|
+| `token_safety` | `mint` | mint/freeze authority status, Token-2022 extensions, top-10 holder concentration, supply, 0-100 risk score |
+| `market` | `mint` | DEX liquidity in USD, pairs seen, top pair, 24h change |
+| `wallet` | `address` | SOL balance and USD value, SPL token count and total value |
+| `trending` | `limit` | tokens ranked by organic trading score, with holders and liquidity |
